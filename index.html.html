@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drop the Weight – Board Game Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root,
+      [data-theme="light"] {
+        --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+        --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+        --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+        --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+        --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+        --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.25rem;
+        --space-6: 1.5rem;
+        --space-8: 2rem;
+        --space-10: 2.5rem;
+        --space-12: 3rem;
+        --space-16: 4rem;
+        --color-bg: #f7f6f2;
+        --color-surface: #f9f8f5;
+        --color-surface-2: #fbfbf9;
+        --color-surface-offset: #f1eee8;
+        --color-text: #28251d;
+        --color-text-muted: #6f6c67;
+        --color-primary: #01696f;
+        --color-primary-hover: #0c4e54;
+        --color-primary-highlight: #d9e7e4;
+        --color-warning: #964219;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+        --radius-full: 9999px;
+        --shadow-sm: 0 1px 2px rgba(38, 33, 24, 0.06);
+        --shadow-md: 0 6px 20px rgba(38, 33, 24, 0.08);
+        --font-display: "Instrument Serif", Georgia, serif;
+        --font-body: "Work Sans", system-ui, sans-serif;
+        --content-default: 1040px;
+      }
+      [data-theme="dark"] {
+        --color-bg: #171614;
+        --color-surface: #1c1b19;
+        --color-surface-2: #201f1d;
+        --color-surface-offset: #25231f;
+        --color-text: #ece7de;
+        --color-text-muted: #b3ada4;
+        --color-primary: #4f98a3;
+        --color-primary-hover: #69aeb8;
+        --color-primary-highlight: #263638;
+        --color-warning: #d68a60;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        line-height: 1.6;
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        color: var(--color-text);
+        background: radial-gradient(
+          circle at top,
+          color-mix(in srgb, var(--color-primary) 8%, var(--color-bg)) 0%,
+          var(--color-bg) 35%
+        );
+      }
+      a,
+      button,
+      input,
+      select {
+        transition: all 180ms ease;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        font: inherit;
+        color: inherit;
+      }
+      .container {
+        width: min(calc(100% - 2rem), var(--content-default));
+        margin: 0 auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+        border-bottom: 1px solid
+          color-mix(in srgb, var(--color-text) 12%, transparent);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 600;
+      }
+      .brand-mark {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          color-mix(in srgb, var(--color-primary) 70%, white)
+        );
+        color: white;
+        box-shadow: var(--shadow-sm);
+      }
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+      }
+      .nav-links a:hover {
+        color: var(--color-text);
+      }
+      .theme-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--radius-full);
+        border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+        background: var(--color-surface);
+      }
+      .hero {
+        padding: clamp(2.5rem, 7vw, 4rem) 0 2.5rem;
+      }
+      .hero-grid,
+      .play-wrapper,
+      .grid-3 {
+        display: grid;
+        gap: 1.25rem;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+      .eyebrow {
+        font-size: var(--text-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--color-text-muted);
+        margin-bottom: 0.75rem;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.1;
+        margin: 0 0 0.75rem;
+      }
+      h1 {
+        font-family: var(--font-display);
+        font-size: var(--text-2xl);
+        max-width: 12ch;
+      }
+      h2 {
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+      }
+      h3 {
+        font-size: var(--text-lg);
+      }
+      p {
+        margin: 0 0 1rem;
+        color: var(--color-text-muted);
+        max-width: 64ch;
+      }
+      .hero-copy p {
+        color: var(--color-text);
+      }
+      .cta-row,
+      .game-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      .btn {
+        min-height: 48px;
+        padding: 0.85rem 1.2rem;
+        border-radius: var(--radius-full);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-size: var(--text-sm);
+        font-weight: 600;
+      }
+      .btn-primary {
+        background: var(--color-primary);
+        color: white;
+        box-shadow: var(--shadow-sm);
+      }
+      .btn-primary:hover {
+        background: var(--color-primary-hover);
+        transform: translateY(-1px);
+      }
+      .btn-secondary {
+        border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+        background: var(--color-surface);
+      }
+      .btn-secondary:hover {
+        background: var(--color-surface-offset);
+      }
+      .hero-panel,
+      .section-card,
+      .play-card {
+        background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+        border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+      }
+      .hero-panel,
+      .play-card,
+      .section-card {
+        padding: 1.5rem;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .stat {
+        padding: 1rem;
+        border-radius: var(--radius-lg);
+        background: var(--color-surface-2);
+      }
+      .stat strong {
+        display: block;
+        color: var(--color-text);
+      }
+      .spiral-card {
+        min-height: 420px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: radial-gradient(
+            circle at 20% 20%,
+            color-mix(in srgb, var(--color-primary) 14%, transparent) 0%,
+            transparent 30%
+          ),
+          linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+      }
+      .spiral-shell {
+        width: min(100%, 360px);
+        aspect-ratio: 1;
+        margin: 0 auto;
+        border-radius: 50%;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(
+          circle at center,
+          color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)) 0%,
+          var(--color-surface-offset) 58%,
+          transparent 59%
+        );
+      }
+      .spiral-shell::before {
+        content: "";
+        position: absolute;
+        inset: 8%;
+        border-radius: 50%;
+        border: 1px dashed
+          color-mix(in srgb, var(--color-text) 18%, transparent);
+      }
+      .spiral-shell::after {
+        content: "";
+        position: absolute;
+        inset: 23%;
+        border-radius: 50%;
+        border: 1px dashed
+          color-mix(in srgb, var(--color-text) 12%, transparent);
+      }
+      .center-token {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--color-primary);
+        background: color-mix(
+          in srgb,
+          var(--color-primary) 12%,
+          var(--color-surface-2)
+        );
+      }
+      .weight-token {
+        position: absolute;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--color-warning);
+        color: white;
+        font-weight: 700;
+        top: 10%;
+        right: 8%;
+      }
+      section {
+        padding: 2.5rem 0;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: end;
+        margin-bottom: 1.5rem;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .play-wrapper {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+      .tag {
+        display: inline-flex;
+        padding: 0.3rem 0.75rem;
+        border-radius: var(--radius-full);
+        background: var(--color-primary-highlight);
+        color: var(--color-primary);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .event-box,
+      .inquiry-box,
+      .action-box,
+      .result-box,
+      .meter-box {
+        margin-top: 1.25rem;
+        padding: 1.25rem;
+        border-radius: var(--radius-lg);
+        background: var(--color-surface-2);
+        border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+      }
+      .choice-group {
+        margin-top: 1rem;
+      }
+      .option-list {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+      .option-btn {
+        width: 100%;
+        text-align: left;
+        padding: 1rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+        background: var(--color-surface);
+        min-height: 56px;
+      }
+      .option-btn:hover:not(:disabled) {
+        border-color: color-mix(in srgb, var(--color-primary) 38%, transparent);
+        transform: translateY(-1px);
+      }
+      .option-btn:disabled {
+        opacity: 0.72;
+        cursor: not-allowed;
+      }
+      .option-label {
+        display: block;
+        color: var(--color-text);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      .option-meta {
+        display: block;
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+      }
+      .meter-bar {
+        width: 100%;
+        height: 14px;
+        border-radius: var(--radius-full);
+        background: color-mix(in srgb, var(--color-text) 12%, transparent);
+        overflow: hidden;
+        margin: 0.75rem 0 0.5rem;
+      }
+      .meter-fill {
+        height: 100%;
+        width: 100%;
+        border-radius: inherit;
+        background: linear-gradient(
+          90deg,
+          var(--color-warning),
+          color-mix(in srgb, var(--color-primary) 38%, var(--color-warning)) 65%,
+          var(--color-primary)
+        );
+      }
+      .meter-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+      }
+      .spiral-progress {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+      .step-dot {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: var(--text-xs);
+        font-weight: 700;
+        border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+        background: var(--color-surface);
+      }
+      .step-dot.active {
+        background: var(--color-primary);
+        color: white;
+        border-color: var(--color-primary);
+      }
+      .step-dot.complete {
+        background: color-mix(
+          in srgb,
+          var(--color-primary) 14%,
+          var(--color-surface)
+        );
+        color: var(--color-primary);
+      }
+      .feedback-form {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+      .feedback-form input,
+      .feedback-form select {
+        min-height: 48px;
+        border-radius: var(--radius-lg);
+        border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+        background: var(--color-surface-2);
+        color: var(--color-text);
+        padding: 0 1rem;
+      }
+      .small {
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+      }
+      footer {
+        padding: 2.5rem 0 2.5rem;
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        border-top: 1px solid
+          color-mix(in srgb, var(--color-text) 10%, transparent);
+        text-align: center;
+      }
+      @media (max-width: 920px) {
+        .hero-grid,
+        .play-wrapper,
+        .grid-3,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .nav-links {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .cta-row,
+        .game-actions {
+          flex-direction: column;
+        }
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="Drop the Weight home">
+          <span class="brand-mark">⦿</span>
+          <span>Drop the Weight</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#why">Why it exists</a>
+          <a href="#how">How it works</a>
+          <a href="#play">Play prototype</a>
+          <a href="#waitlist">Physical version</a>
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch theme"
+          >
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="container hero" id="top">
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <div class="eyebrow">
+              Teen-focused choice game · online prototype
+            </div>
+            <h1>Drop the weight. Move toward the center.</h1>
+            <p>
+              A choice-based board game where everyday situations test your
+              reactions, inquiry, actions, and the emotional weight you carry.
+              Play a tiny prototype now, then join the list if you want the
+              physical version later.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#play"
+                >Play 2-minute prototype</a
+              >
+              <a class="btn btn-secondary" href="#waitlist"
+                >Join physical version waitlist</a
+              >
+            </div>
+          </section>
+          <aside
+            class="hero-panel spiral-card"
+            aria-label="Game concept preview"
+          >
+            <div>
+              <span class="tag">Prototype idea</span>
+              <h2 style="margin-top: 1rem">
+                Event → Inquiry → Action → Result
+              </h2>
+              <p class="small">
+                Start on the outer ring carrying weight. Some choices help you
+                reduce weight.
+              </p>
+            </div>
+            <div class="spiral-shell" aria-hidden="true">
+              <div class="center-token">Center</div>
+              <div class="weight-token">12</div>
+            </div>
+            <div class="stats">
+              <div class="stat">
+                <strong>1 event</strong><span>Per round</span>
+              </div>
+              <div class="stat">
+                <strong>1 inquiry</strong><span>Chosen first</span>
+              </div>
+              <div class="stat">
+                <strong>1 action</strong><span>Leads to result</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <section id="why">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Why this game exists</div>
+              <h2>Not another escape game</h2>
+            </div>
+            <p>
+              Most games help you forget life for a while. This one asks what
+              happens inside you when life pushes you.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="section-card">
+              <h3>Built around real situations</h3>
+              <p>
+                School pressure, friendships, image, family tension, and desire
+                drive the game loop.
+              </p>
+            </article>
+            <article class="section-card">
+              <h3>Simple enough for self-play</h3>
+              <p>
+                The prototype works without a facilitator: event, inquiry,
+                action, result, weight change.
+              </p>
+            </article>
+            <article class="section-card">
+              <h3>Progress means less weight</h3>
+              <p>
+                You move forward when your choices reduce unnecessary emotional
+                weight.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="how">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">How it works</div>
+              <h2>Four clear stages</h2>
+            </div>
+            <p>
+              Each round follows a visible sequence: Event → Inquiry → Action →
+              Result.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="section-card">
+              <h3>1. Event</h3>
+              <p>
+                A situation appears from school, friendships, family, image, or
+                desire.
+              </p>
+            </article>
+            <article class="section-card">
+              <h3>2. Inquiry</h3>
+              <p>
+                You pause and choose the inner question that best reveals what
+                is going on.
+              </p>
+            </article>
+            <article class="section-card">
+              <h3>3. Action → Result</h3>
+              <p>
+                You choose a response and immediately see whether the weight
+                stays or drops.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="play">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Playable prototype</div>
+              <h2>Try one full decision loop</h2>
+            </div>
+            <p>
+              This tiny prototype tests whether the Event → Inquiry → Action →
+              Result loop feels clear and meaningful.
+            </p>
+          </div>
+          <div class="play-wrapper">
+            <section class="play-card">
+              <span class="tag">Live demo</span>
+              <div class="event-box">
+                <h3>Event</h3>
+                <h3
+                  id="eventTitle"
+                  style="
+                    font-family: var(--font-body);
+                    font-size: 1.1rem;
+                    margin-top: 0.5rem;
+                  "
+                >
+                  Press start
+                </h3>
+                <p id="eventText">Start the prototype to reveal an event.</p>
+              </div>
+              <div class="inquiry-box">
+                <h3>Inquiry</h3>
+                <p class="small">Choose the question that feels most honest.</p>
+                <div class="option-list" id="inquiryOptions"></div>
+              </div>
+              <div class="action-box" id="actionGroup" hidden>
+                <h3>Action</h3>
+                <p class="small">Now choose what you would actually do.</p>
+                <div class="option-list" id="actionOptions"></div>
+              </div>
+              <div class="inquiry-box" id="resultBox" hidden>
+                <h3>Result</h3>
+                <p id="resultText"></p>
+              </div>
+              <div class="game-actions">
+                <button class="btn btn-primary" id="startBtn" type="button">
+                  Start prototype
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="nextBtn"
+                  type="button"
+                  hidden
+                >
+                  Play again
+                </button>
+              </div>
+            </section>
+            <aside class="play-card">
+              <span class="tag">Weight meter</span>
+              <div class="meter-box">
+                <h3>Current weight: <span id="weightValue">12</span></h3>
+                <div class="meter-bar">
+                  <div class="meter-fill" id="meterFill"></div>
+                </div>
+                <div class="meter-row">
+                  <span>Outer ring</span><span>Center</span>
+                </div>
+                <div class="spiral-progress" id="spiralProgress"></div>
+              </div>
+              <div class="result-box">
+                <h3>What this tests</h3>
+                <p>
+                  Can a player understand the event, pick an inquiry, choose an
+                  action, and feel the consequence without a facilitator?
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="waitlist">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Physical version</div>
+              <h2>If you want the tabletop version, join the list</h2>
+            </div>
+          </div>
+          <div class="play-card">
+            <p>
+              If you want updates, print-and-play news, or first access to a
+              physical release, leave your email below.
+            </p>
+            <form
+              class="feedback-form"
+              action="#"
+              onsubmit="event.preventDefault(); document.getElementById('thanksMsg').hidden = false; this.reset();"
+            >
+              <input
+                id="email"
+                type="email"
+                placeholder="Your email address"
+                required
+              />
+              <select id="interest" required>
+                <option value="" disabled selected>Select your role...</option>
+                <option value="teen">Teen Player</option>
+                <option value="parent">Parent</option>
+                <option value="educator">Educator</option>
+                <option value="curious">Curious Player</option>
+              </select>
+              <button class="btn btn-primary" type="submit">
+                Join waitlist
+              </button>
+            </form>
+            <p id="thanksMsg" class="small" hidden>
+              Thanks — replace this demo form later with Formspree, Tally, or
+              Google Forms.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container">
+        Inspired by teachings of Acharya Prashant.<br />
+        Developed by @fitandveganmom<br />
+        © 2026
+      </div>
+    </footer>
+    <script>
+      const prototypeData = [
+        {
+          eventTitle: "A message gets ignored",
+          eventText:
+            "You sent an important message. Hours pass. They saw it, but did not reply.",
+          inquiries: [
+            {
+              label: "Is this about my image, or real connection?",
+              meta: "Look beneath the reaction.",
+            },
+            {
+              label: "What am I really afraid of losing here?",
+              meta: "Notice the hidden fear.",
+            },
+            {
+              label: "Am I reacting to the moment, or to an old story?",
+              meta: "Pause before action.",
+            },
+          ],
+          actionsByInquiry: [
+            [
+              {
+                label: "Send an angry follow-up right away",
+                meta: "Protect your image fast.",
+                delta: 0,
+                result:
+                  "Image panic. You reacted to save face fast. No weight lost.",
+              },
+            ],
+            [
+              {
+                label: "Keep checking your phone and say nothing",
+                meta: "Loop without clarity.",
+                delta: 0,
+                result:
+                  "Silent obsession. You watched but did not engage. No weight lost.",
+              },
+            ],
+            [
+              {
+                label: "Pause, ask what is really hurting, and respond later",
+                meta: "Create space first.",
+                delta: -1,
+                result:
+                  "Clear move. You paused and responded later. Lose 1 weight.",
+              },
+            ],
+          ],
+        },
+        {
+          eventTitle: "Friends make plans without you",
+          eventText: "You see photos later and realize nobody invited you.",
+          inquiries: [
+            {
+              label: "Am I reacting as myself, or as a victim story?",
+              meta: "Notice the identity forming.",
+            },
+            {
+              label: "What would simple noticing feel like here?",
+              meta: "See it without adding drama.",
+            },
+            {
+              label: "Is this really about them, or my insecurity?",
+              meta: "Trace the pain inward.",
+            },
+          ],
+          actionsByInquiry: [
+            [
+              {
+                label: "Post something to look unbothered",
+                meta: "Hide the pain through image.",
+                delta: 0,
+                result:
+                  "Image mask. You looked strong outside but stayed heavy inside. No weight lost.",
+              },
+            ],
+            [
+              {
+                label: "Replay the moment all day",
+                meta: "Stay mentally trapped.",
+                delta: 0,
+                result:
+                  "Loop mode. You replayed it again and again. No weight lost.",
+              },
+            ],
+            [
+              {
+                label: "Notice the hurt and respond from clarity later",
+                meta: "Do not let the moment define you.",
+                delta: -1,
+                result:
+                  "Steady move. You noticed the hurt without collapsing. Lose 1 weight.",
+              },
+            ],
+          ],
+        },
+      ];
+      const maxWeight = 12; // Updated from 5 to 12
+      let currentWeight = maxWeight;
+      let currentRoundIndex = -1;
+      let currentInquiryIndex = -1;
+      const eventTitleEl = document.getElementById("eventTitle");
+      const eventTextEl = document.getElementById("eventText");
+      const inquiryOptionsEl = document.getElementById("inquiryOptions");
+      const actionGroupEl = document.getElementById("actionGroup");
+      const actionOptionsEl = document.getElementById("actionOptions");
+      const resultBoxEl = document.getElementById("resultBox");
+      const resultTextEl = document.getElementById("resultText");
+      const startBtn = document.getElementById("startBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const weightValue = document.getElementById("weightValue");
+      const meterFill = document.getElementById("meterFill");
+      const spiralProgress = document.getElementById("spiralProgress");
+      function renderProgress() {
+        spiralProgress.innerHTML = "";
+        for (let i = maxWeight; i >= 0; i--) {
+          const dot = document.createElement("div");
+          dot.className = "step-dot";
+          if (currentWeight < i) dot.classList.add("complete");
+          if (currentWeight === i) dot.classList.add("active");
+          dot.textContent = i;
+          spiralProgress.appendChild(dot);
+        }
+        weightValue.textContent = currentWeight;
+        const pct = (currentWeight / maxWeight) * 100;
+        meterFill.style.width = `${Math.max(8, pct)}%`;
+      }
+      function showRound(index) {
+        currentRoundIndex = index;
+        currentInquiryIndex = -1;
+        const round = prototypeData[index];
+        eventTitleEl.textContent = round.eventTitle;
+        eventTextEl.textContent = round.eventText;
+        resultBoxEl.hidden = true;
+        actionGroupEl.hidden = true;
+        actionOptionsEl.innerHTML = "";
+        inquiryOptionsEl.innerHTML = "";
+        round.inquiries.forEach((inq, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="option-label">${inq.label}</span><span class="option-meta">${inq.meta}</span>`;
+          btn.addEventListener("click", () => pickInquiry(idx));
+          inquiryOptionsEl.appendChild(btn);
+        });
+      }
+      function pickInquiry(idx) {
+        currentInquiryIndex = idx;
+        [...inquiryOptionsEl.querySelectorAll("button")].forEach(
+          (btn) => (btn.disabled = true)
+        );
+        actionGroupEl.hidden = false;
+        actionOptionsEl.innerHTML = "";
+        const actions =
+          prototypeData[currentRoundIndex].actionsByInquiry[idx] || [];
+        actions.forEach((action) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="option-label">${action.label}</span><span class="option-meta">${action.meta}</span>`;
+          btn.addEventListener("click", () => pickAction(action));
+          actionOptionsEl.appendChild(btn);
+        });
+      }
+      function pickAction(action) {
+        currentWeight = Math.max(0, currentWeight + action.delta);
+        resultTextEl.textContent =
+          action.result +
+          (currentWeight === 0 ? " You reached the center." : "");
+        resultBoxEl.hidden = false;
+        [...actionOptionsEl.querySelectorAll("button")].forEach(
+          (btn) => (btn.disabled = true)
+        );
+        renderProgress();
+        nextBtn.hidden = false;
+        nextBtn.textContent =
+          currentWeight === 0 ? "Restart prototype" : "Play another event";
+      }
+      function startPrototype() {
+        currentWeight = maxWeight;
+        renderProgress();
+        nextBtn.hidden = true;
+        const idx = Math.floor(Math.random() * prototypeData.length);
+        showRound(idx);
+      }
+      startBtn.addEventListener("click", startPrototype);
+      nextBtn.addEventListener("click", () => {
+        if (currentWeight === 0) return startPrototype();
+        let idx = Math.floor(Math.random() * prototypeData.length);
+        if (idx === currentRoundIndex && prototypeData.length > 1)
+          idx = (idx + 1) % prototypeData.length;
+        showRound(idx);
+        nextBtn.hidden = true;
+      });
+      document
+        .querySelector("[data-theme-toggle]")
+        .addEventListener("click", () => {
+          const root = document.documentElement;
+          root.setAttribute(
+            "data-theme",
+            root.getAttribute("data-theme") === "dark" ? "light" : "dark"
+          );
+        });
+      renderProgress();
+    </script>
+  </body>
+</html>
